@@ -51,13 +51,6 @@ void PatchVolume(HANDLE hProc) {
     WriteProcessMemory(hProc, (LPVOID)addr2, &zero, sizeof(zero), nullptr);
 }
 
-void PatchSatelliteString(HANDLE hProc) {
-    const uintptr_t addr = 0x930C84;
-    const BYTE zero = 0x00;
-
-    WriteProcessMemory(hProc, (LPVOID)addr, &zero, sizeof(zero), nullptr);
-}
-
 int main() {
     std::wcout << L"BF2 memory patcher running...\n";
 
@@ -68,7 +61,6 @@ int main() {
             if (hProc) {
                 PatchUnlocks(hProc);
                 PatchVolume(hProc);
-                PatchSatelliteString(hProc);
                 CloseHandle(hProc);
             }
         }
